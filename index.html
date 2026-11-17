@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Шохиды 💌</title>
+<!-- Превью ссылки в Telegram: без спойлеров -->
+<meta property="og:title" content="Для Шохиды 💌">
+<meta property="og:description" content="Открой меня">
+<meta name="description" content="Открой меня">
+<meta name="theme-color" content="#FBF7F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF7F4;
+    --card: #FFFFFF;
+    --ink: #2A1E22;
+    --muted: #6B5A5F;
+    --accent: #8E2C48;
+    --accent-soft: #F6E7EC;
+    --line: #EADFE2;
+    --radius: 18px;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Manrope", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.locked, html:has(body.locked) { overflow: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Обложка ---------- */
+  .cover {
+    position: fixed; inset: 0; z-index: 10; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 32px 28px calc(32px + env(safe-area-inset-bottom));
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .cover.gone { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+  .cover .for { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .cover h1 {
+    font: 500 44px/1.1 var(--serif); margin: 0 0 36px; max-width: 12ch;
+  }
+  .cover h1 em { color: var(--accent); white-space: nowrap; }
+  h2 em { white-space: nowrap; }
+  .heart { font-size: 40px; margin-bottom: 22px; animation: beat 2.4s ease-in-out infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 28px; border-radius: 999px; border: 0;
+    font: 600 17px/1 var(--sans); cursor: pointer; text-decoration: none;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #7A2440; }
+  .btn-ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-block { width: 100%; }
+
+  /* ---------- Секции ---------- */
+  main { opacity: 0; transition: opacity .8s ease .2s; }
+  main.shown { opacity: 1; }
+  section { padding: 56px 0 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  h2 { font: 500 36px/1.12 var(--serif); margin: 0 0 14px; }
+  h2 em { color: var(--accent); }
+  .lead { color: var(--muted); margin: 0 0 26px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Приглашение */
+  .ticket {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 22px 22px; position: relative; box-shadow: 0 10px 30px -18px rgba(142,44,72,.35);
+  }
+  .ticket .film { font: 600 30px/1.1 var(--serif); margin: 0 0 4px; }
+  .ticket .sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .ticket dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+  .ticket dt { color: var(--muted); font-size: 15px; }
+  .ticket dd { margin: 0; font-weight: 600; }
+  .ticket hr { border: 0; border-top: 1.5px dashed var(--line); margin: 22px -22px; }
+  .countdown { text-align: center; color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .countdown b { color: var(--ink); font-weight: 700; }
+
+  /* Фото — разбросаны по странице */
+  .photo-slot:empty { display: none; }
+  .photo-slot { padding: 40px 0 0; }
+  .polaroid {
+    width: 64%; background: #fff; padding: 10px 10px 14px; margin: 0;
+    border-radius: 6px; box-shadow: 0 10px 28px -14px rgba(42,30,34,.4);
+  }
+  .polaroid.left  { margin-right: auto; transform: rotate(-3deg); }
+  .polaroid.right { margin-left: auto;  transform: rotate(2.5deg); }
+  .polaroid.wide { width: 86%; }
+  .polaroid img { display: block; width: 100%; height: auto; border-radius: 3px; background: var(--accent-soft); }
+  .polaroid figcaption { font: italic 500 19px/1.2 var(--serif); text-align: center; margin-top: 10px; color: var(--muted); }
+
+  /* Вкусняшки */
+  .cat { margin: 0 0 28px; border: 0; padding: 0; }
+  .cat legend { font: 600 22px/1.2 var(--serif); padding: 0; margin: 0 0 4px; }
+  .cat .hint { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .item { position: relative; }
+  .item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .item label {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    min-height: 96px; padding: 14px 14px 12px; border-radius: 14px; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--line);
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+    user-select: none;
+  }
+  .item label:active { transform: scale(.97); }
+  .item .emoji { font-size: 28px; line-height: 1; }
+  .item .name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .item .check {
+    position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
+    border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center;
+    color: #fff; font-size: 14px; transition: all .2s ease;
+  }
+  .item input:checked + label { border-color: var(--accent); background: var(--accent-soft); }
+  .item input:checked + label .check { background: var(--accent); border-color: var(--accent); }
+  .item input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  textarea {
+    width: 100%; min-height: 96px; resize: vertical; padding: 14px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    font: 400 16px/1.5 var(--sans);
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  label.field { display: block; font: 600 22px/1.2 var(--serif); margin: 0 0 10px; }
+
+  /* Итог */
+  .summary {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 0 0 18px; font-size: 15px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 0; padding-left: 18px; }
+  .summary .empty { color: var(--muted); }
+  .note { font-size: 14px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+  .done { text-align: center; padding: 18px 0 0; display: none; }
+  .done.on { display: block; }
+  .done p { font: italic 500 24px/1.3 var(--serif); margin: 0; }
+
+  footer { text-align: center; color: var(--muted); font: italic 500 18px/1.4 var(--serif); padding: 48px 0 calc(40px + env(safe-area-inset-bottom)); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15px;
+    opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 20; max-width: calc(100% - 40px); text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- =========================================================
+     НАСТРОЙКИ — всё, что можно поменять, находится здесь
+     ========================================================= -->
+<script>
+const CONFIG = {
+  name: "Шохида",
+  nameFor: "Шохиды",          // «для …»
+  // Твой ник в Telegram без @. Если пусто — откроется окно «Поделиться», и она выберет тебя сама.
+  telegram: "deadraha",
+
+  film: "Голодные игры: Рассвет жатвы",
+  cinema: "Cinematica, Tashkent City",
+  hall: "Зал PEPSI IMAX",
+  seats: "Ряд 7, места 16–17",
+  dateISO: "2026-11-22T14:00:00+05:00",   // время Ташкента
+  dateText: "Воскресенье, 22 ноября, 14:00",
+  ticketUrl: "https://cinematica.uz/payment/608327/dis/5820fc98fbdc49b28df1fee7a83cc73a",
+
+  // Фото: положи файлы в папку photos рядом с этой страницей.
+  // Они разбросаны по странице: 1 — после билета, 2 — в середине вкусняшек,
+  // 3 — перед отправкой, 4 — в самом низу. Нет файла — места просто не будет.
+  photos: [
+    { src: "photos/1.jpg", caption: "" },
+    { src: "photos/2.jpg", caption: "" },
+    { src: "photos/3.jpg", caption: "" },
+    { src: "photos/4.jpg", caption: "" },
+  ],
+
+  // Вкусняшки. single: true — можно выбрать только одно.
+  snacks: [
+    { title: "Напитки", hint: "Можно несколько", items: [
+      ["🥤", "Pepsi"], ["🥫", "Coca-Cola"], ["🍑", "Fuse Tea"], ["🍋", "Lipton"],
+      ["⚡", "Энергетик"], ["💧", "Вода"], ["🥛", "Молочный коктейль"],
+    ]},
+    { title: "Чипсы", hint: "Можно несколько", items: [
+      ["🥔", "Lay's"], ["🧂", "Pringles"], ["🧀", "Cheetos"], ["🔺", "Doritos"],
+    ]},
+    { title: "Шоколадки", hint: "Можно несколько", items: [
+      ["🔴", "M&M's"], ["🥜", "Snickers"], ["🍫", "KitKat"], ["🥢", "Twix"],
+      ["🥥", "Bounty"], ["🐄", "Milka"],
+    ]},
+    { title: "Конфеты", hint: "Можно несколько", items: [
+      ["🌈", "Skittles"], ["🐻", "Мармеладные мишки"], ["🍭", "Chupa Chups"], ["🍬", "Mentos"],
+    ]},
+    { title: "Печеньки", hint: "Можно несколько", items: [
+      ["🍪", "Oreo"], ["🥮", "Choco Pie"], ["🧇", "Вафли"], ["🥐", "Круассан"],
+    ]},
+    { title: "Попкорн", hint: "Выбери один", single: true, items: [
+      ["🍿", "Солёный"], ["🍯", "Карамельный"], ["🧀", "Сырный"], ["💞", "Микс: солёный + сладкий"],
+    ]},
+    { title: "Что-то ещё", hint: "Можно несколько", items: [
+      ["🍦", "Мороженое"], ["🌰", "Орешки"], ["🍞", "Сухарики"], ["🎈", "Жвачка"],
+    ]},
+  ],
+};
+</script>
+
+<!-- Обложка -->
+<div class="cover" id="cover" role="dialog" aria-label="Сюрприз">
+  <div class="heart" aria-hidden="true">💌</div>
+  <p class="for" id="coverFor"></p>
+  <h1>Милая,<br>у меня для тебя <em>кое-что</em> есть</h1>
+  <button class="btn btn-primary" id="openBtn" type="button">Открыть</button>
+</div>
+
+<main id="main" aria-hidden="true">
+  <div class="wrap">
+
+    <!-- Приглашение -->
+    <section class="reveal" aria-labelledby="inviteTitle">
+      <p class="eyebrow">Приглашение</p>
+      <h2 id="inviteTitle"></h2>
+      <p class="lead">Я уже всё устроил. Тебе нужно только прийти и быть рядом.</p>
+
+      <div class="ticket">
+        <p class="film" id="film"></p>
+        <p class="sub">в IMAX — на самом большом экране</p>
+        <dl>
+          <dt>Когда</dt><dd id="when"></dd>
+          <dt>Где</dt><dd id="where"></dd>
+          <dt>Зал</dt><dd id="hall"></dd>
+          <dt>Места</dt><dd id="seats"></dd>
+        </dl>
+        <hr>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
+        <a class="btn btn-ghost btn-block" id="ticketLink" target="_blank" rel="noopener">Посмотреть билеты</a>
+      </div>
+    </section>
+
+    <div class="photo-slot reveal" data-slot="0"></div>
+
+    <!-- Вкусняшки -->
+    <section class="reveal" aria-labelledby="snacksTitle">
+      <p class="eyebrow">А теперь самое вкусное</p>
+      <h2 id="snacksTitle">Что взять <em>в кино?</em></h2>
+      <p class="lead">Отметь, что хочется, асалим. Я куплю всё заранее, чтобы ты ни о чём не думала.</p>
+      <form id="snackForm" onsubmit="return false">
+        <div id="snacks"></div>
+        <label class="field" for="wish">Ещё пожелания</label>
+        <textarea id="wish" placeholder="Например: попкорн побольше 🙂"></textarea>
+      </form>
+    </section>
+
+    <div class="photo-slot reveal" data-slot="2"></div>
+
+    <!-- Отправка -->
+    <section class="reveal" aria-labelledby="sendTitle">
+      <p class="eyebrow">Последний шаг</p>
+      <h2 id="sendTitle">Твой <em>выбор</em></h2>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <button class="btn btn-primary btn-block" id="sendBtn" type="button">Отправить мне в Telegram</button>
+      <p class="note">Откроется Telegram с готовым сообщением — останется нажать «Отправить».</p>
+      <div class="done" id="done"><p>Жду воскресенья, асалим ❤️</p></div>
+    </section>
+
+    <div class="photo-slot reveal" data-slot="3"></div>
+
+    <footer>с любовью</footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const C = CONFIG;
+
+  // --- Тексты из настроек
+  $("coverFor").textContent = "для " + C.nameFor;
+  $("inviteTitle").innerHTML = "Приглашаю тебя <em>в кино</em>, жоним";
+  $("film").textContent = C.film;
+  $("when").textContent = C.dateText;
+  $("where").textContent = C.cinema;
+  $("hall").textContent = C.hall;
+  $("seats").textContent = C.seats;
+  $("ticketLink").href = C.ticketUrl;
+
+  // --- Обложка
+  $("openBtn").addEventListener("click", () => {
+    $("cover").classList.add("gone");
+    document.body.classList.remove("locked");
+    $("main").classList.add("shown");
+    $("main").removeAttribute("aria-hidden");
+    setTimeout(() => { $("cover").hidden = true; $("inviteTitle").setAttribute("tabindex", "-1"); $("inviteTitle").focus({ preventScroll: true }); }, 700);
+  });
+
+  // --- Плавное появление секций
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // --- Обратный отсчёт
+  const target = new Date(C.dateISO).getTime();
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+  function tick() {
+    const diff = target - Date.now();
+    const el = $("countdown");
+    if (diff <= 0) { el.innerHTML = "<b>Сегодня тот самый день ✨</b>"; return; }
+    const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60;
+    const parts = [];
+    if (d) parts.push(`<b>${d}</b> ${plural(d, "день", "дня", "дней")}`);
+    if (d || h) parts.push(`<b>${h}</b> ${plural(h, "час", "часа", "часов")}`);
+    if (!d) parts.push(`<b>${m}</b> ${plural(m, "минута", "минуты", "минут")}`);
+    el.innerHTML = "До сеанса " + parts.join(" ");
+  }
+  tick(); setInterval(tick, 30000);
+
+  // --- Фото: каждое — в своё место на странице, по очереди слева/справа
+  function placePhotos() {
+    const slots = [...document.querySelectorAll(".photo-slot")]
+      .sort((a, b) => a.dataset.slot - b.dataset.slot);
+    C.photos.slice(0, slots.length).forEach((p, i) => {
+      const img = new Image();
+      img.alt = p.caption || "Мы";
+      img.onload = () => {
+        const fig = document.createElement("figure");
+        fig.className = "polaroid " + (i % 2 ? "right" : "left") + (img.naturalWidth > img.naturalHeight ? " wide" : "");
+        fig.appendChild(img);
+        if (p.caption) { const fc = document.createElement("figcaption"); fc.textContent = p.caption; fig.appendChild(fc); }
+        slots[i].appendChild(fig);
+      };
+      img.src = p.src;
+    });
+  }
+
+  // --- Вкусняшки
+  const snacksEl = $("snacks");
+  C.snacks.forEach((cat, ci) => {
+    const fs = document.createElement("fieldset");
+    fs.className = "cat";
+    fs.innerHTML = `<legend>${escapeHtml(cat.title)}</legend><p class="hint">${escapeHtml(cat.hint || "")}</p>`;
+    const grid = document.createElement("div");
+    grid.className = "items";
+    cat.items.forEach(([emoji, name], ii) => {
+      const id = `s${ci}_${ii}`;
+      const type = cat.single ? "radio" : "checkbox";
+      const wrap = document.createElement("div");
+      wrap.className = "item";
+      wrap.innerHTML = `
+        <input type="${type}" id="${id}" name="cat${ci}" value="${escapeHtml(name)}" data-cat="${ci}">
+        <label for="${id}">
+          <span class="emoji" aria-hidden="true">${emoji}</span>
+          <span class="name">${escapeHtml(name)}</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </label>`;
+      grid.appendChild(wrap);
+    });
+    fs.appendChild(grid);
+    snacksEl.appendChild(fs);
+    if (ci === 2) {
+      const slot = document.createElement("div");
+      slot.className = "photo-slot";
+      slot.dataset.slot = "1";
+      slot.style.padding = "0 0 36px";
+      snacksEl.appendChild(slot);
+    }
+  });
+  placePhotos();
+
+  // Повторный тап по выбранному попкорну снимает выбор
+  snacksEl.addEventListener("click", (e) => {
+    const label = e.target.closest("label");
+    if (!label) return;
+    const input = $(label.htmlFor);
+    if (input.type === "radio" && input.checked) {
+      e.preventDefault();
+      input.checked = false;
+      updateSummary();
+    }
+  });
+  $("snackForm").addEventListener("change", updateSummary);
+  $("wish").addEventListener("input", updateSummary);
+
+  function collect() {
+    return C.snacks.map((cat, ci) => ({
+      title: cat.title,
+      chosen: [...document.querySelectorAll(`input[data-cat="${ci}"]:checked`)].map((i) => i.value),
+    })).filter((c) => c.chosen.length);
+  }
+
+  function updateSummary() {
+    const groups = collect();
+    const wish = $("wish").value.trim();
+    const s = $("summary");
+    if (!groups.length && !wish) {
+      s.innerHTML = `<p class="empty">Пока ничего не выбрано. Можно и так — тогда просто приходи 🙂</p>`;
+      return;
+    }
+    s.innerHTML = "<ul>" + groups.map((g) => `<li><b>${escapeHtml(g.title)}:</b> ${escapeHtml(g.chosen.join(", "))}</li>`).join("") +
+      (wish ? `<li><b>Пожелания:</b> ${escapeHtml(wish)}</li>` : "") + "</ul>";
+  }
+  updateSummary();
+
+  function buildMessage() {
+    const groups = collect();
+    const wish = $("wish").value.trim();
+    let text = `Привет! Я согласна 🎬\n«${C.film}», ${C.dateText.toLowerCase()}\n\n`;
+    if (groups.length) {
+      text += "Мой выбор:\n" + groups.map((g) => `• ${g.title}: ${g.chosen.join(", ")}`).join("\n");
+    } else {
+      text += "Вкусняшки не нужны, просто приду 🙂";
+    }
+    if (wish) text += `\n\nПожелания: ${wish}`;
+    return text;
+  }
+
+  // --- Отправка в Telegram
+  $("sendBtn").addEventListener("click", async () => {
+    const text = buildMessage();
+    try { await navigator.clipboard.writeText(text); showToast("Текст скопирован — если что, просто вставь его"); } catch (_) {}
+    const url = C.telegram
+      ? `https://t.me/${C.telegram.replace(/^@/, "")}?text=${encodeURIComponent(text)}`
+      : `https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener");
+    $("done").classList.add("on");
+  });
+
+  // --- Мелочи
+  let toastTimer;
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3200);
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+})();
+</script>
+</body>
+</html>
