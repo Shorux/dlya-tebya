@@ -169,7 +169,7 @@
     <button class="cta" id="other">А если бы я выбрала другую дверь?</button>
     <p class="answer" id="answer"></p>
   </section>
-  <p class="credit">Карта © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · постер © Cinematica</p>
+  <p class="credit" id="credit" hidden>Карта © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · постер © Cinematica</p>
 </main>
 
 <script>
@@ -217,6 +217,7 @@ function finish() {
   lead.textContent = "Скрудж отдал тебе два билета";
   const f = document.getElementById("final"); f.classList.add("show");
   document.getElementById("count").innerHTML = left("До фильма");
+  document.getElementById("credit").hidden = false;
   f.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   burst();
 }
