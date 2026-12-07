@@ -180,11 +180,11 @@ const clockSVG = (big) => `<svg viewBox="0 0 100 100" aria-hidden="true">
   <line x1="50" y1="50" x2="50" y2="${big?27:28}" stroke="#2A1E22" stroke-width="5" stroke-linecap="round" transform="rotate(45 50 50)"/>
   <line x1="50" y1="50" x2="50" y2="14" stroke="#B83C5F" stroke-width="3" stroke-linecap="round" transform="rotate(180 50 50)"/>
   <circle cx="50" cy="50" r="4" fill="#2A1E22"/></svg>`;
-function left() {
+function left(pre = "Осталось") {
   const ms = START - Date.now();
-  if (ms <= 0) return "Фильм уже идёт — бежим!";
+  if (ms <= 0) return pre === "Осталось" ? "Уже пора — бежим!" : "Фильм уже идёт — бежим!";
   const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  return `До фильма <b>${h ? h + " ч " : ""}${m} мин</b>`;
+  return `${pre} <b>${h ? h + " ч " : ""}${m} мин</b>`;
 }
 const steps = [
   { label: "Когда", inside: `<span class="mini-clock">${clockSVG()}</span>`,
@@ -216,7 +216,7 @@ function finish() {
   document.getElementById("title").textContent = "Все двери открыты";
   lead.textContent = "Скрудж отдал тебе два билета";
   const f = document.getElementById("final"); f.classList.add("show");
-  document.getElementById("count").innerHTML = left();
+  document.getElementById("count").innerHTML = left("До фильма");
   f.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   burst();
 }
