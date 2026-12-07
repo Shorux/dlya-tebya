@@ -7,110 +7,127 @@
 <meta property="og:title" content="Три двери 🚪">
 <meta property="og:description" content="Дух Рождества запер твой день. Открой">
 <meta name="description" content="Дух Рождества запер твой день. Открой">
-<meta name="theme-color" content="#1A1216">
+<meta name="theme-color" content="#160F13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="poster.jpg"><link rel="preload" as="image" href="map.jpg"><link rel="preload" as="image" href="map-wide.jpg">
 <style>
   :root {
-    --bg: #1A1216; --ink: #FBF4EE; --muted: #C9B8BC;
-    --gold: #E8C77A; --accent: #C2456A; --door: #3A2229; --door-2: #4A2C34;
+    --bg: #160F13; --ink: #FBF4EE; --muted: #CDBDC1;
+    --gold: #E8C77A; --gold-2: #B8913F; --accent: #B83C5F; --wood: #3E2329; --wood-2: #55303A;
     --serif: "Cormorant Garamond", Georgia, serif;
     --sans: "Manrope", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html { background: var(--bg); } html, body { min-height: 100%; }
   body {
-    margin: 0; background: radial-gradient(120% 80% at 50% 0%, #2B1A20 0%, var(--bg) 60%);
-    color: var(--ink); font: 400 17px/1.5 var(--sans); overflow-x: hidden;
+    margin: 0; color: var(--ink); font: 400 17px/1.5 var(--sans); overflow-x: hidden;
+    background: radial-gradient(140% 70% at 50% -10%, #3A2029 0%, #21151B 45%, var(--bg) 75%) fixed;
     -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 12px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   main {
-    position: relative; z-index: 1; max-width: 480px; margin: 0 auto;
-    min-height: 100%; padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    position: relative; z-index: 1; max-width: 460px; margin: 0 auto;
+    padding: max(26px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom));
     display: flex; flex-direction: column; align-items: center; text-align: center;
   }
-  .eyebrow { font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-top: 12px; }
-  h1 { font: 600 40px/1.1 var(--serif); margin: 12px 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 28px; min-height: 3em; transition: opacity .3s; }
-  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; perspective: 900px; }
+  .eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
+  h1 { font: 600 42px/1.05 var(--serif); margin: 12px 0 8px; text-shadow: 0 2px 20px rgba(232,199,122,.15); }
+  .lead { color: var(--muted); margin: 0 0 24px; min-height: 1.5em; }
+
+  /* стена с дверями */
+  .wall {
+    width: 100%; padding: 18px 14px 0; border-radius: 22px 22px 0 0;
+    background: linear-gradient(#2A1A20, #23161B); box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    position: relative;
+  }
+  .wall::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: -10px; height: 12px; border-radius: 4px; background: #120C0F; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
+  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; perspective: 700px; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .wreath { font-size: 22px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
   .door {
-    position: relative; overflow: hidden; border-radius: 60px 60px 10px 10px; aspect-ratio: 1 / 1.9; border: 0; padding: 0; cursor: pointer;
-    background: none; color: inherit; font: inherit; min-height: 44px;
+    position: relative; width: 100%; aspect-ratio: 1 / 1.85; border: 0; padding: 0; cursor: pointer;
+    background: none; color: inherit; font: inherit; border-radius: 999px 999px 6px 6px;
   }
   .door .frame {
-    position: absolute; inset: 0; border-radius: 60px 60px 10px 10px;
-    background: #0E0A0C; box-shadow: inset 0 0 0 2px #5A3A42, 0 10px 30px rgba(0,0,0,.4);
-    display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden;
+    position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: #0B0709;
+    box-shadow: 0 0 0 3px #6E4A2E, 0 0 0 5px #2B1A12, 0 12px 26px rgba(0,0,0,.55);
   }
-  .door .inside { opacity: 0; transition: opacity .4s .35s; font-size: 40px; }
+  .door .inside { position: absolute; inset: 0; opacity: 0; transition: opacity .5s .3s; }
+  .door .inside img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .door .glow { position: absolute; inset: 0; background: radial-gradient(80% 50% at 50% 60%, rgba(255,214,140,.35), transparent 70%); opacity: 0; transition: opacity .6s .2s; pointer-events: none; }
   .door .leaf {
-    position: absolute; inset: 0; border-radius: 60px 60px 10px 10px;
-    background: linear-gradient(160deg, var(--door-2), var(--door));
-    box-shadow: inset 0 0 0 2px #6B434D, inset 0 -40px 60px rgba(0,0,0,.25);
-    transform-origin: left center; transition: transform .8s cubic-bezier(.2,.8,.2,1);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    position: absolute; inset: 0; border-radius: inherit;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px),
+      linear-gradient(165deg, var(--wood-2), var(--wood));
+    box-shadow: inset 0 0 0 2px #6B434D, inset 0 -50px 60px rgba(0,0,0,.28);
+    transform-origin: left center; transition: transform .9s cubic-bezier(.2,.8,.2,1);
+    backface-visibility: hidden;
   }
-  .door .leaf::before {
-    content: ""; position: absolute; inset: 16% 16% 52% 16%; border-radius: 40px 40px 6px 6px;
-    box-shadow: inset 0 0 0 2px rgba(232,199,122,.25);
-  }
-  .door .leaf::after {
-    content: ""; position: absolute; inset: 54% 16% 10% 16%; border-radius: 6px;
-    box-shadow: inset 0 0 0 2px rgba(232,199,122,.25);
-  }
-  .door .num { font: 600 34px/1 var(--serif); color: var(--gold); z-index: 1; }
-  .door .knob { position: absolute; right: 14%; top: 52%; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(232,199,122,.6); }
-  .door:hover:not(.open) .leaf { transform: rotateY(-8deg); }
-  .door.open { cursor: default; }
-  .door.open .leaf { transform: rotateY(-80deg); }
-  .door.open .inside { opacity: 1; }
-  .door.wiggle .leaf { animation: wiggle .5s; }
-  @keyframes wiggle { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+  .door .leaf::before, .door .leaf::after { content: ""; position: absolute; left: 15%; right: 15%; box-shadow: inset 0 0 0 2px rgba(232,199,122,.28); }
+  .door .leaf::before { top: 14%; bottom: 52%; border-radius: 999px 999px 6px 6px; }
+  .door .leaf::after { top: 54%; bottom: 9%; border-radius: 6px; }
+  .door .num { position: absolute; left: 0; right: 0; top: 27%; font: 700 30px/1 var(--serif); color: var(--gold); text-shadow: 0 1px 0 #000; }
+  .door .knob { position: absolute; right: 12%; top: 52%; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE7A8, var(--gold-2)); box-shadow: 0 0 10px rgba(232,199,122,.55); }
+  .door:not(.open) { animation: breathe 3.2s ease-in-out infinite; }
+  .slot:nth-child(2) .door { animation-delay: .5s; } .slot:nth-child(3) .door { animation-delay: 1s; }
+  @keyframes breathe { 50% { filter: drop-shadow(0 0 10px rgba(232,199,122,.22)); } }
+  .door:hover:not(.open) .leaf { transform: rotateY(-10deg); }
+  .door.open { cursor: default; animation: none; }
+  .door.open .leaf { transform: rotateY(-100deg); }
+  .door.open .inside, .door.open .glow { opacity: 1; }
+  .door.wiggle .leaf { animation: wiggle .4s; }
+  @keyframes wiggle { 30% { transform: rotateY(-6deg); } 70% { transform: rotateY(-2deg); } }
+  .mini-clock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .mini-clock svg { width: 78%; }
+  .label { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; }
+  .slot.done .label { color: var(--gold); }
 
+  /* карточка находки */
   .clue {
-    margin-top: 26px; width: 100%; min-height: 120px; padding: 18px 18px;
-    border-radius: 18px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    margin-top: 34px; width: 100%; padding: 20px 18px; border-radius: 20px; text-align: center;
+    background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
   }
   .clue p { margin: 0; }
-  .clue .big { font: 600 26px/1.2 var(--serif); color: var(--gold); margin-top: 6px; }
+  .clue .big { font: 600 30px/1.15 var(--serif); color: var(--gold); margin: 6px 0 2px; }
+  .clue .sub { color: var(--muted); font-size: 15px; }
   .clue.pop { animation: pop .5s; }
-  @keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
-
-  .found { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
-  .chip { padding: 8px 12px; border-radius: 999px; font: 600 14px/1 var(--sans); background: rgba(255,255,255,.06); color: var(--muted); }
-  .chip.on { background: rgba(232,199,122,.16); color: var(--gold); }
+  @keyframes pop { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .map { position: relative; margin: 14px -4px 0; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: #2A1A20; }
+  .map { display: block; } .map img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-row { display: flex; gap: 14px; align-items: center; text-align: left; margin-top: 12px; }
+  .poster-row img { width: 96px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
+    border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; margin-top: 14px;
+    background: rgba(232,199,122,.14); color: var(--gold); font: 700 15px/1 var(--sans);
+  }
 
   /* финал */
-  .final { display: none; width: 100%; margin-top: 8px; }
+  .final { display: none; width: 100%; margin-top: 30px; }
   .final.show { display: block; animation: pop .7s; }
-  .ticket {
-    position: relative; margin: 10px auto 0; width: 100%; border-radius: 20px; overflow: hidden;
-    background: #FBF4EE; color: #2A1E22; text-align: left; box-shadow: 0 20px 50px rgba(0,0,0,.5);
-  }
-  .ticket .top { background: var(--accent); color: #fff; padding: 20px 22px 18px; }
-  .ticket .top small { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
-  .ticket .top h2 { font: 600 44px/1 var(--serif); margin: 8px 0 0; letter-spacing: .02em; }
+  .ticket { position: relative; border-radius: 22px; overflow: hidden; background: #FBF4EE; color: #2A1E22; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .ticket .top { position: relative; min-height: 190px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+    background: linear-gradient(to top, rgba(22,15,19,.92) 10%, rgba(22,15,19,.2) 70%), url(poster.jpg) center 22% / cover; }
+  .ticket .top small { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .ticket .top h2 { font: 700 46px/1 var(--serif); margin: 8px 0 0; }
   .ticket .cut { height: 0; border-top: 2px dashed #E3D3D7; margin: 0 18px; position: relative; }
   .ticket .cut::before, .ticket .cut::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); }
   .ticket .cut::before { left: -30px; } .ticket .cut::after { right: -30px; }
-  .ticket .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 18px 22px 22px; }
+  .ticket .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; padding: 18px 22px 22px; margin: 0; }
   .ticket dt { font: 600 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #6B5A5F; }
   .ticket dd { margin: 6px 0 0; font: 700 18px/1.2 var(--sans); }
-  .note { font: italic 500 22px/1.35 var(--serif); margin: 22px 6px 6px; }
-  .cta {
-    margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer;
-    background: var(--gold); color: #2A1E22; font: 700 17px/1 var(--sans);
-  }
+  .count { margin-top: 16px; color: var(--muted); font-size: 15px; }
+  .count b { color: var(--gold); }
+  .note { font: italic 500 24px/1.35 var(--serif); margin: 18px 6px 4px; }
+  .cta { min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer; margin-top: 14px; background: var(--gold); color: #2A1E22; font: 700 16px/1.2 var(--sans); }
   .answer { margin-top: 14px; color: var(--gold); font: 600 18px/1.3 var(--sans); min-height: 1.3em; }
-  .hint { color: var(--muted); font-size: 14px; margin-top: 18px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  .credit { margin-top: 26px; font-size: 11px; color: rgba(205,189,193,.5); }
+  .credit a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -118,20 +135,23 @@
 <main>
   <div class="eyebrow">Сегодня, 8 декабря</div>
   <h1 id="title">Три двери</h1>
-  <p class="lead" id="lead">Дух Рождества запер твой сегодняшний день за тремя дверями. Открывай по одной</p>
+  <p class="lead" id="lead">Дух Рождества запер твой день. Открывай по одной</p>
 
-  <div class="doors" id="doors" role="group" aria-label="Три двери">
-    <button class="door" data-i="0" aria-label="Дверь 1"><span class="frame"><span class="inside" aria-hidden="true"></span></span><span class="leaf"><span class="num">1</span><span class="knob"></span></span></button>
-    <button class="door" data-i="1" aria-label="Дверь 2"><span class="frame"><span class="inside" aria-hidden="true"></span></span><span class="leaf"><span class="num">2</span><span class="knob"></span></span></button>
-    <button class="door" data-i="2" aria-label="Дверь 3"><span class="frame"><span class="inside" aria-hidden="true"></span></span><span class="leaf"><span class="num">3</span><span class="knob"></span></span></button>
+  <div class="wall">
+    <div class="doors" role="group" aria-label="Три двери">
+      <div class="slot"><span class="wreath" aria-hidden="true">🎄</span>
+        <button class="door" aria-label="Дверь 1"><span class="frame"><span class="inside"></span><span class="glow"></span></span><span class="leaf"><span class="num">I</span><span class="knob"></span></span></button>
+        <span class="label">?</span></div>
+      <div class="slot"><span class="wreath" aria-hidden="true">🎄</span>
+        <button class="door" aria-label="Дверь 2"><span class="frame"><span class="inside"></span><span class="glow"></span></span><span class="leaf"><span class="num">II</span><span class="knob"></span></span></button>
+        <span class="label">?</span></div>
+      <div class="slot"><span class="wreath" aria-hidden="true">🎄</span>
+        <button class="door" aria-label="Дверь 3"><span class="frame"><span class="inside"></span><span class="glow"></span></span><span class="leaf"><span class="num">III</span><span class="knob"></span></span></button>
+        <span class="label">?</span></div>
+    </div>
   </div>
 
-  <div class="clue" id="clue" aria-live="polite">
-    <p>Нажми на любую дверь 🚪</p>
-  </div>
-  <div class="found" aria-hidden="true">
-    <span class="chip" id="c0">🕐 когда</span><span class="chip" id="c1">📍 где</span><span class="chip" id="c2">🎬 что</span>
-  </div>
+  <div class="clue" id="clue" aria-live="polite"><p>Нажми на любую дверь</p></div>
 
   <section class="final" id="final" aria-live="polite">
     <div class="ticket">
@@ -139,72 +159,92 @@
       <div class="cut"></div>
       <dl class="rows">
         <div><dt>Когда</dt><dd>Сегодня, 13:30</dd></div>
-        <div><dt>Где</dt><dd>Cinematica, Tashkent City</dd></div>
-        <div><dt>Зал</dt><dd>4</dd></div>
+        <div><dt>Где</dt><dd>Cinematica, Tashkent City Mall</dd></div>
+        <div><dt>Зал</dt><dd>4 · 4 этаж</dd></div>
         <div><dt>Ряд · места</dt><dd>1 · 4 и 5</dd></div>
       </dl>
     </div>
+    <p class="count" id="count"></p>
     <p class="note">Скрудж передумал быть жадным. Ты идёшь со мной в кино 🎄</p>
     <button class="cta" id="other">А если бы я выбрала другую дверь?</button>
     <p class="answer" id="answer"></p>
   </section>
-  <p class="hint" id="hint"></p>
+  <p class="credit">Карта © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · постер © Cinematica</p>
 </main>
 
 <script>
+const START = new Date("2026-12-08T13:30:00+05:00");
+const clockSVG = (big) => `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" fill="#FBF4EE" stroke="#B8913F" stroke-width="4"/>
+  ${Array.from({length:12},(_,i)=>`<line x1="50" y1="9" x2="50" y2="${i%3?14:18}" stroke="#2A1E22" stroke-width="${i%3?2:3.5}" transform="rotate(${i*30} 50 50)"/>`).join("")}
+  <line x1="50" y1="50" x2="50" y2="${big?27:28}" stroke="#2A1E22" stroke-width="5" stroke-linecap="round" transform="rotate(45 50 50)"/>
+  <line x1="50" y1="50" x2="50" y2="14" stroke="#B83C5F" stroke-width="3" stroke-linecap="round" transform="rotate(180 50 50)"/>
+  <circle cx="50" cy="50" r="4" fill="#2A1E22"/></svg>`;
+function left() {
+  const ms = START - Date.now();
+  if (ms <= 0) return "Фильм уже идёт — бежим!";
+  const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return `До фильма <b>${h ? h + " ч " : ""}${m} мин</b>`;
+}
 const steps = [
-  { icon: "🕰", chip: 0, html: '<p>Скрип… За дверью старинные часы. Стрелки замерли на</p><p class="big">13:30</p>', lead: "Осталось две двери. Какую?" },
-  { icon: "🗺", chip: 1, html: '<p>За дверью карта. На ней крестик:</p><p class="big">Tashkent City, зал 4</p>', lead: "Последняя дверь…" },
-  { icon: "🎩", chip: 2, html: '<p>Внутри старик в цилиндре пересчитывает монеты. Его зовут</p><p class="big">Скрудж 🎩💰</p>', lead: "" },
+  { label: "Когда", inside: `<span class="mini-clock">${clockSVG()}</span>`,
+    html: () => `<p class="sub">За дверью старинные часы. Стрелки замерли на</p><p class="big">13:30, сегодня</p><p class="sub">${left()}</p>`,
+    lead: "Две двери осталось. Какую?" },
+  { label: "Где", inside: `<img src="map.jpg" alt="">`,
+    html: () => `<p class="sub">За дверью карта. На ней крестик:</p><p class="big">Tashkent City Mall</p><p class="sub">Cinematica · 4 этаж · зал 4</p>
+      <a class="map" href="https://yandex.uz/maps/?pt=69.2524,41.3163&z=17&l=map" target="_blank" rel="noopener"><img src="map-wide.jpg" alt="Карта: Tashkent City Mall, отмечен кинотеатр"></a>
+      <a class="btn" href="https://yandex.uz/maps/?pt=69.2524,41.3163&z=17&l=map" target="_blank" rel="noopener">📍 Открыть в Картах</a>`,
+    lead: "Последняя дверь…" },
+  { label: "Что", inside: `<img src="poster.jpg" alt="">`,
+    html: () => `<div class="poster-row"><img src="poster.jpg" alt="Постер фильма «Скрудж»"><div><p class="sub">Внутри старик в цилиндре пересчитывает монеты. Его зовут</p><p class="big" style="text-align:left">Скрудж</p><p class="sub">Джонни Депп · 6+</p></div></div>
+      <a class="btn" href="https://cinematica.uz/uploads/trailers/59be0b5f-8f4e-49c6-8bd6-8dda04b80fa1.mp4" target="_blank" rel="noopener">▶ Трейлер</a>`,
+    lead: "" },
 ];
 let n = 0;
 const clue = document.getElementById("clue"), lead = document.getElementById("lead");
 document.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => {
   if (d.classList.contains("open")) { d.classList.remove("wiggle"); void d.offsetWidth; d.classList.add("wiggle"); return; }
-  const s = steps[n++];
-  d.querySelector(".inside").textContent = s.icon;
-  d.classList.add("open"); d.setAttribute("aria-label", d.getAttribute("aria-label") + ", открыта");
-  clue.innerHTML = s.html; clue.classList.remove("pop"); void clue.offsetWidth; clue.classList.add("pop");
-  document.getElementById("c" + s.chip).classList.add("on");
+  const s = steps[n++], slot = d.parentElement;
+  d.querySelector(".inside").innerHTML = s.inside;
+  d.classList.add("open"); d.setAttribute("aria-label", d.getAttribute("aria-label") + ": " + s.label.toLowerCase());
+  slot.classList.add("done"); slot.querySelector(".label").textContent = s.label;
+  clue.innerHTML = s.html(); clue.classList.remove("pop"); void clue.offsetWidth; clue.classList.add("pop");
   lead.textContent = s.lead;
-  if (n === 3) setTimeout(finish, 1400);
+  if (n === 3) setTimeout(finish, 1800);
 }));
 function finish() {
   document.getElementById("title").textContent = "Все двери открыты";
-  lead.textContent = "Он отдал тебе два билета";
+  lead.textContent = "Скрудж отдал тебе два билета";
   const f = document.getElementById("final"); f.classList.add("show");
-  f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  document.getElementById("count").innerHTML = left();
+  f.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   burst();
 }
 document.getElementById("other").addEventListener("click", () => {
   document.getElementById("answer").textContent = "Все двери вели ко мне 😏";
 });
 
-/* снег и искры */
 const cv = document.getElementById("snow"), cx = cv.getContext("2d");
 let W, H, flakes = [], sparks = [];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function size() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; }
 size(); addEventListener("resize", size);
-for (let i = 0; i < 70; i++) flakes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .8, s: Math.random() * .4 + .2, w: Math.random() * 6 });
+for (let i = 0; i < 60; i++) flakes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .6, s: Math.random() * .4 + .2, w: Math.random() * 6 });
 function burst() {
   if (still) return;
-  const cols = ["#E8C77A", "#C2456A", "#FBF4EE", "#8FD3B5"];
-  for (let i = 0; i < 120; i++) sparks.push({ x: W / 2, y: H * .35, vx: (Math.random() - .5) * 18, vy: Math.random() * -16 - 4, l: 1, c: cols[i % 4], r: Math.random() * 4 + 2 });
+  const cols = ["#E8C77A", "#B83C5F", "#FBF4EE", "#8FD3B5"];
+  for (let i = 0; i < 130; i++) sparks.push({ x: W / 2, y: H * .3, vx: (Math.random() - .5) * 18, vy: Math.random() * -16 - 4, l: 1, c: cols[i % 4], r: Math.random() * 4 + 2 });
 }
 function tick(t) {
   cx.clearRect(0, 0, W, H);
   const d = devicePixelRatio;
-  cx.fillStyle = "rgba(255,255,255,.7)";
+  cx.fillStyle = "rgba(255,255,255,.65)";
   for (const f of flakes) {
-    if (!still) { f.y += f.s / 400; if (f.y > 1) f.y = 0; }
-    cx.beginPath(); cx.arc((f.x + Math.sin(t / 2000 + f.w) * .01) * W, f.y * H, f.r * d, 0, 7); cx.fill();
+    if (!still) { f.y += f.s / 450; if (f.y > 1) f.y = 0; }
+    cx.beginPath(); cx.arc((f.x + Math.sin(t / 2200 + f.w) * .01) * W, f.y * H, f.r * d, 0, 7); cx.fill();
   }
   sparks = sparks.filter(p => p.l > 0);
-  for (const p of sparks) {
-    p.x += p.vx; p.y += p.vy; p.vy += .5; p.l -= .012;
-    cx.globalAlpha = Math.max(p.l, 0); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.r * d, p.r * d);
-  }
+  for (const p of sparks) { p.x += p.vx; p.y += p.vy; p.vy += .5; p.l -= .012; cx.globalAlpha = Math.max(p.l, 0); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.r * d, p.r * d); }
   cx.globalAlpha = 1;
   requestAnimationFrame(tick);
 }
